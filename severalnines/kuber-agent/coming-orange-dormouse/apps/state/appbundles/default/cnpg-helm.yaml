@@ -1,0 +1,23 @@
+apiVersion: agent.severalnines.com/v1alpha1
+kind: AppBundle
+metadata:
+  name: cnpg-helm
+  namespace: default
+spec:
+  driftDetection: enabled
+  interval: 1m
+  manageLifecycle: true
+  provider: argo
+  prune: true
+  source:
+    helm:
+      chart: cloudnative-pg
+      repoURL: https://cloudnative-pg.github.io/charts
+      values:
+        image:
+          pullPolicy: IfNotPresent
+      version: 0.28.3
+    kind: helm
+  sync:
+    createNamespace: true
+  targetNamespace: default
